@@ -14,27 +14,27 @@
 ## What is here
 
 ```
-flexynesis_tissue_vae_manuscript/
+atlas_tissue_representation/
 ├── README.md                  ← this file
 ├── TUTORIAL.md                ← how to use the pre-trained model (get embeddings + predictions)
 ├── LICENSE                    ← MIT (code)
-├── scripts/                   ← all analysis + figure-generation code
+├── scripts/                   ← analysis and model-training code
 │   ├── csv_to_h5.py                  build the HDF5 training compendium from CSVs
 │   ├── h5_dataloader.py              memory-safe HDF5 dataloader (see also PR #146)
 │   ├── train_denoising_vae_h5.py     train the supervised VAE (standard + denoising)
 │   ├── train_denoising_vae.py        DenoisingVAE class + evaluation routine
 │   ├── baseline_hvg_knn_v3.py        HVG + kNN baseline for comparison
 │   ├── build_v3_webapp_artifacts.py  export embeddings/artifacts for the demo app
-│   ├── get_embeddings.py             apply the pre-trained model to new data (inference)
-│   ├── regen_fig1_v3.py              Figure 1  (t-SNE latent space)
-│   ├── regen_fig2_final_v3.py        Figure 2  (per-class accuracy)
-│   ├── regen_fig3_v3.py              Figure 3  (reconstruction + imputation)
-│   ├── regen_fig4_v3.py              Figure 4  (TARGET developmental transfer)
-│   ├── regen_fig5_v3.py              Figure 5  (single-cell foundation-model comparison)
-│   ├── regen_figS1_v3.py             Figure S1 (confusion matrix)
-│   ├── regen_figS2_v3.py             Figure S2 (per-gene reconstruction scatter)
-│   └── regen_fig4_ablation.py        Figure S3 (cell-line ablation on TARGET)
-├── figures/                   ← final figures (SVG + PNG, 300 DPI)
+│   └── get_embeddings.py             apply the pre-trained model to new data (inference)
+├── figures/                   ← final manuscript figures (vector PDF)
+│   ├── Figure_1.pdf
+│   ├── Figure_2.pdf
+│   ├── Figure_3.pdf
+│   ├── Figure_4.pdf
+│   ├── Figure_5.pdf
+│   ├── Figure_6.pdf
+│   ├── Figure_7.pdf
+│   └── Figure_8.pdf
 └── webapp/                    ← HuggingFace demo app (app.py, requirements, sample input)
 ```
 
@@ -45,7 +45,7 @@ flexynesis_tissue_vae_manuscript/
 
 ## Data and model weights (Zenodo)
 
-The following are deposited on Zenodo (DOI: **[10.5281/zenodo.20661013]**):
+The following are deposited on Zenodo (DOI: **[10.5281/zenodo.20661013](https://doi.org/10.5281/zenodo.20661013)**):
 
 | Item | Size | Description |
 |---|---|---|
@@ -91,39 +91,31 @@ python scripts/train_denoising_vae_h5.py \
     --also_train_standard
 ```
 
-**3. Regenerate figures**
-**3. Generate main figures**
-
-The following scripts generate or export Figures 1–8.
-Figures 1–4 require the corresponding model checkpoints and
-datasets. Figure 5 uses recorded benchmark results.
-Figures 6–8 support figure generation or export from their
-specified numerical results or SVG source files.
-
-See individual scripts for input requirements and output paths.
-(each script reads the deposited model/results and
-writes SVG + PNG into `figures/`):
-```bash
-python scripts/regen_fig1_v3.py        # Figure 1
-python scripts/regen_fig2_v3.py        # Figure 2
-python scripts/regen_fig3_v3.py        # Figure 3
-python scripts/regen_fig4_v3.py        # Figure 4
-python scripts/regen_fig5_v3.py        # Figure 5
-python scripts/regen_fig6_v3.py        # Figure 6
-python scripts/regen_fig7_v3.py        # Figure 7
-python scripts/regen_fig8_v3.py        # Figure 8
-```
-
-**4. Baseline comparison:**
+**3. Baseline comparison:**
 ```bash
 python scripts/baseline_hvg_knn_v3.py
 ```
 
 ---
 
+## Manuscript figures
+
+The eight final main figures are available in vector PDF format:
+
+- [Figure 1](figures/Figure_1.pdf)
+- [Figure 2](figures/Figure_2.pdf)
+- [Figure 3](figures/Figure_3.pdf)
+- [Figure 4](figures/Figure_4.pdf)
+- [Figure 5](figures/Figure_5.pdf)
+- [Figure 6](figures/Figure_6.pdf)
+- [Figure 7](figures/Figure_7.pdf)
+- [Figure 8](figures/Figure_8.pdf)
+
+---
+
 ## Using the pre-trained model
 
-To apply the trained model to your own bulk RNA-seq and get tissue embeddings + predictions, see [TUTORIAL.md](TUTORIAL.md) (or run `python get_embeddings.py`). Model weights and artifacts are on Zenodo (doi:10.5281/zenodo.20595537).
+To apply the trained model to your own bulk RNA-seq and get tissue embeddings + predictions, see [TUTORIAL.md](TUTORIAL.md) (or run `python scripts/get_embeddings.py`). Model weights and artifacts are on Zenodo (doi:10.5281/zenodo.20595537).
 
 ## Demo app
 
